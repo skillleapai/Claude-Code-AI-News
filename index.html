@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Content Engine — Skill Leap AI</title>
+    <style>
+        /* ============================================================
+           BASE
+           ============================================================ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.6;
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .header {
+            background: #fff; border-bottom: 1px solid #e2e8f0;
+            padding: 0.85rem 2rem; display: flex; align-items: center;
+            justify-content: space-between; position: sticky; top: 0; z-index: 10;
+        }
+        .header-left { display: flex; align-items: center; gap: 0.75rem; }
+        .header h1 { font-size: 1.15rem; font-weight: 700; }
+        .header h1 span { color: #2563eb; }
+        .header-tag {
+            font-size: 0.65rem; font-weight: 600; background: #eff6ff;
+            color: #2563eb; padding: 0.15rem 0.5rem; border-radius: 3px;
+        }
+        .refresh-btn {
+            background: #2563eb; color: #fff; border: none;
+            padding: 0.45rem 1.1rem; border-radius: 6px; cursor: pointer;
+            font-size: 0.8rem; font-weight: 600; display: flex;
+            align-items: center; gap: 0.4rem; transition: background 0.15s;
+        }
+        .refresh-btn:hover { background: #1d4ed8; }
+        .refresh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .spinner {
+            display: none; width: 13px; height: 13px;
+            border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff;
+            border-radius: 50%; animation: spin 0.6s linear infinite;
+        }
+        .loading .spinner { display: block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ============================================================
+           API KEY BAR
+           ============================================================ */
+        .api-bar {
+            background: #fffbeb; border-bottom: 1px solid #fde68a;
+            padding: 0.45rem 2rem; font-size: 0.78rem;
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .api-bar label { font-weight: 500; color: #92400e; }
+        .api-bar input {
+            padding: 0.25rem 0.5rem; border: 1px solid #e2e8f0;
+            border-radius: 4px; font-size: 0.78rem; width: 260px;
+        }
+        .api-bar button {
+            background: #f59e0b; color: #fff; border: none;
+            padding: 0.25rem 0.7rem; border-radius: 4px;
+            cursor: pointer; font-size: 0.78rem; font-weight: 600;
+        }
+        .api-bar .hint { color: #a16207; font-size: 0.72rem; }
+
+        /* ============================================================
+           STATS BAR
+           ============================================================ */
+        .stats-bar {
+            display: flex; gap: 1.25rem; padding: 0.55rem 2rem;
+            background: #f1f5f9; border-bottom: 1px solid #e2e8f0;
+            font-size: 0.75rem; color: #64748b; flex-wrap: wrap;
+            align-items: center;
+        }
+        .stat { display: flex; align-items: center; gap: 0.3rem; }
+        .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+        .dot-ok { background: #22c55e; }
+        .dot-err { background: #ef4444; }
+        .dot-skip { background: #d1d5db; }
+
+        /* ============================================================
+           TABS
+           ============================================================ */
+        .tabs {
+            display: flex; background: #fff;
+            border-bottom: 1px solid #e2e8f0; padding: 0 2rem;
+        }
+        .tab {
+            padding: 0.65rem 1.1rem; cursor: pointer; font-size: 0.82rem;
+            font-weight: 500; color: #64748b; border-bottom: 2px solid transparent;
+            transition: all 0.15s; user-select: none;
+        }
+        .tab:hover { color: #1e293b; }
+        .tab.active { color: #2563eb; border-bottom-color: #2563eb; }
+
+        /* ============================================================
+           CONTAINER
+           ============================================================ */
+        .container { max-width: 880px; margin: 0 auto; padding: 1.25rem; }
+
+        /* ============================================================
+           CARDS
+           ============================================================ */
+        .card {
+            background: #fff; border-radius: 8px; border: 1px solid #e2e8f0;
+            margin-bottom: 0.85rem; overflow: hidden;
+        }
+        .card-head {
+            padding: 0.85rem 1.1rem; border-bottom: 1px solid #f1f5f9;
+            display: flex; align-items: flex-start; gap: 0.6rem;
+        }
+        .badge {
+            font-size: 0.62rem; font-weight: 700; padding: 0.15rem 0.45rem;
+            border-radius: 3px; white-space: nowrap; flex-shrink: 0; margin-top: 0.2rem;
+            text-transform: uppercase; letter-spacing: 0.03em;
+        }
+        .badge-hn { background: #ff6600; color: #fff; }
+        .badge-devto { background: #1e293b; color: #fff; }
+        .badge-tc { background: #0a9e01; color: #fff; }
+        .badge-newsapi { background: #7c3aed; color: #fff; }
+        .card-title {
+            font-size: 0.9rem; font-weight: 600; color: #1e293b; flex: 1;
+        }
+        .card-title a { color: inherit; text-decoration: none; }
+        .card-title a:hover { color: #2563eb; }
+        .card-time { font-size: 0.7rem; color: #94a3b8; white-space: nowrap; margin-top: 0.2rem; }
+
+        /* ============================================================
+           IDEAS
+           ============================================================ */
+        .ideas { padding: 0.4rem 1.1rem 0.85rem; }
+        .idea {
+            padding: 0.6rem 0; border-bottom: 1px solid #f8fafc;
+            display: flex; align-items: flex-start; gap: 0.5rem;
+        }
+        .idea:last-child { border-bottom: none; }
+        .idea-body { flex: 1; }
+        .idea-label {
+            font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.04em; margin-bottom: 0.15rem;
+        }
+        .idea-label.yt { color: #dc2626; }
+        .idea-label.social { color: #2563eb; }
+        .idea-label.newsletter { color: #059669; }
+        .idea-text { font-size: 0.84rem; color: #334155; }
+        .copy-btn {
+            background: none; border: 1px solid #e2e8f0; border-radius: 4px;
+            padding: 0.2rem 0.5rem; font-size: 0.68rem; color: #64748b;
+            cursor: pointer; white-space: nowrap; flex-shrink: 0; margin-top: 0.15rem;
+            transition: all 0.15s;
+        }
+        .copy-btn:hover { background: #f1f5f9; color: #1e293b; }
+        .copy-btn.copied { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
+
+        /* ============================================================
+           STATES
+           ============================================================ */
+        .state-msg {
+            text-align: center; padding: 4rem 2rem; color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        .state-msg.error { color: #ef4444; }
+        .state-msg h2 { font-size: 1.1rem; margin-bottom: 0.5rem; color: #64748b; }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 640px) {
+            .header { padding: 0.75rem 1rem; }
+            .tabs { padding: 0 1rem; overflow-x: auto; }
+            .tab { padding: 0.6rem 0.8rem; font-size: 0.78rem; white-space: nowrap; }
+            .container { padding: 0.85rem; }
+            .stats-bar { padding: 0.45rem 1rem; }
+            .api-bar { padding: 0.45rem 1rem; }
+            .api-bar input { width: 180px; }
+            .card-head { flex-wrap: wrap; }
+            .card-time { width: 100%; order: 3; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left">
+            <h1><span>AI News</span> Content Engine</h1>
+            <span class="header-tag">Skill Leap AI</span>
+        </div>
+        <button class="refresh-btn" id="refreshBtn" onclick="refresh()">
+            <span class="spinner"></span> Refresh
+        </button>
+    </div>
+
+    <!-- API KEY BAR -->
+    <div class="api-bar" id="apiBar">
+        <label>NewsAPI Key (optional):</label>
+        <input type="text" id="apiKeyInput" placeholder="Paste your NewsAPI.org key...">
+        <button onclick="saveApiKey()">Save</button>
+        <span class="hint">Free at newsapi.org — adds extra sources. Works from localhost only.</span>
+    </div>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar" id="statsBar" style="display:none;"></div>
+
+    <!-- TABS -->
+    <div class="tabs" id="tabsBar">
+        <div class="tab active" data-tab="all" onclick="setTab('all')">All Ideas</div>
+        <div class="tab" data-tab="youtube" onclick="setTab('youtube')">YouTube</div>
+        <div class="tab" data-tab="social" onclick="setTab('social')">Social</div>
+        <div class="tab" data-tab="newsletter" onclick="setTab('newsletter')">Newsletter</div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container" id="content">
+        <div class="state-msg">
+            <h2>Loading AI news...</h2>
+            <p>Fetching from multiple sources</p>
+        </div>
+    </div>
+
+<script>
+/* ============================================================
+   CONFIGURATION
+   ============================================================ */
+// If you have a NewsAPI key, paste it here or enter it in the UI bar above
+let NEWS_API_KEY = localStorage.getItem('newsapi_key') || '';
+
+const CONFIG = {
+    maxItems: 25,
+    // Patterns that signal research/dev-only content to exclude
+    excludePatterns: [
+        /\barxiv\b/i, /\bpaper\b/i, /\bpeer.review/i, /\bjournal\b/i,
+        /\bproceedings\b/i, /\bPhD\b/i, /\bacademic\b/i,
+        /\bbenchmark(?:ing|s)?\b/i, /\bdataset\b/i,
+        /\bkernel\b/i, /\bcompiler\b/i, /\blinker\b/i,
+        /\bpull request\b/i, /\bgit(?:hub)? (?:repo|issue|action)/i,
+        /\bnpm publish/i, /\bpip install/i, /\bcargo\b/i,
+        /\bloss function/i, /\bneural architecture search/i,
+        /\btraining (?:loop|data|pipeline)\b/i,
+        /\bRust\b.*\blanguage\b/i, /\bHaskell\b/i, /\bZig\b/i
+    ],
+    // Minimum AI-relevance keywords
+    aiKeywords: [
+        'ai', 'artificial intelligence', 'gpt', 'chatgpt', 'openai', 'claude',
+        'anthropic', 'gemini', 'llm', 'large language', 'generative', 'midjourney',
+        'dall-e', 'copilot', 'machine learning', 'deep learning', 'neural',
+        'automation', 'chatbot', 'prompt', 'stable diffusion', 'text-to',
+        'image generation', 'sora', 'perplexity', 'mistral', 'meta ai',
+        'google ai', 'deepseek', 'agent', 'rag', 'retrieval augmented',
+        'ai tool', 'ai startup', 'ai business', 'ai marketing'
+    ]
+};
+
+/* ============================================================
+   APP STATE
+   ============================================================ */
+let state = {
+    items: [],
+    tab: 'all',
+    loading: false,
+    lastUpdated: null,
+    sources: {}
+};
+
+/* ============================================================
+   NEWS FETCHERS
+   ============================================================ */
+async function fetchHackerNews() {
+    const res = await fetch(
+        'https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&hitsPerPage=30'
+    );
+    if (!res.ok) throw new Error('HN API error');
+    const data = await res.json();
+    return data.hits
+        .filter(h => h.title && h.title.trim())
+        .map(h => ({
+            title: h.title.trim(),
+            url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
+            source: 'hn',
+            date: h.created_at,
+            score: h.points || 0
+        }));
+}
+
+async function fetchDevTo() {
+    const res = await fetch('https://dev.to/api/articles?tag=ai&per_page=20&top=7');
+    if (!res.ok) throw new Error('Dev.to API error');
+    const data = await res.json();
+    return data.map(a => ({
+        title: a.title,
+        url: a.url,
+        source: 'devto',
+        date: a.published_at,
+        score: a.positive_reactions_count || 0
+    }));
+}
+
+async function fetchTechCrunch() {
+    const rssUrl = encodeURIComponent('https://techcrunch.com/category/artificial-intelligence/feed/');
+    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+    if (!res.ok) throw new Error('TechCrunch RSS error');
+    const data = await res.json();
+    if (data.status !== 'ok') throw new Error(data.message || 'RSS parse error');
+    return (data.items || []).map(a => ({
+        title: a.title,
+        url: a.link,
+        source: 'tc',
+        date: a.pubDate,
+        score: 0
+    }));
+}
+
+async function fetchNewsAPI() {
+    if (!NEWS_API_KEY) return [];
+    const q = encodeURIComponent('"AI tools" OR "artificial intelligence" OR "ChatGPT" OR "generative AI"');
+    const res = await fetch(
+        `https://newsapi.org/v2/everything?q=${q}&sortBy=publishedAt&pageSize=20&language=en&apiKey=${NEWS_API_KEY}`
+    );
+    if (!res.ok) throw new Error('NewsAPI error ' + res.status);
+    const data = await res.json();
+    if (data.status !== 'ok') throw new Error(data.message || 'NewsAPI error');
+    return (data.articles || [])
+        .filter(a => a.title && !a.title.includes('[Removed]'))
+        .map(a => ({
+            title: a.title,
+            url: a.url,
+            source: 'newsapi',
+            date: a.publishedAt,
+            score: 0
+        }));
+}
+
+/* ============================================================
+   FETCH ALL + FILTER + DEDUPLICATE
+   ============================================================ */
+async function fetchAllNews() {
+    state.loading = true;
+    state.sources = {};
+    render();
+
+    const fetchers = [
+        { key: 'Hacker News', fn: fetchHackerNews },
+        { key: 'Dev.to', fn: fetchDevTo },
+        { key: 'TechCrunch', fn: fetchTechCrunch },
+        { key: 'NewsAPI', fn: fetchNewsAPI }
+    ];
+
+    const results = await Promise.allSettled(
+        fetchers.map(async f => {
+            try {
+                const items = await f.fn();
+                state.sources[f.key] = { count: items.length, ok: true };
+                return items;
+            } catch (e) {
+                state.sources[f.key] = { count: 0, ok: false, err: e.message };
+                return [];
+            }
+        })
+    );
+
+    // Handle NewsAPI skipped (no key)
+    if (!NEWS_API_KEY) {
+        state.sources['NewsAPI'] = { count: 0, ok: null, err: 'No key' };
+    }
+
+    let all = results.flatMap(r => r.status === 'fulfilled' ? r.value : []);
+    all = filterItems(all);
+    all = deduplicate(all);
+    all.sort((a, b) => new Date(b.date) - new Date(a.date));
+    all = all.slice(0, CONFIG.maxItems);
+
+    // Generate ideas for each
+    state.items = all.map(item => ({
+        ...item,
+        ideas: generateIdeas(item.title)
+    }));
+
+    state.loading = false;
+    state.lastUpdated = new Date();
+    render();
+}
+
+function filterItems(items) {
+    return items.filter(item => {
+        const t = item.title;
+        // Exclude research / dev-only
+        if (CONFIG.excludePatterns.some(p => p.test(t))) return false;
+        // Must have some AI relevance
+        const lower = t.toLowerCase();
+        return CONFIG.aiKeywords.some(k => lower.includes(k));
+    });
+}
+
+function deduplicate(items) {
+    const result = [];
+    for (const item of items) {
+        const dominated = result.some(existing => wordOverlap(existing.title, item.title) > 0.5);
+        if (!dominated) result.push(item);
+    }
+    return result;
+}
+
+function wordOverlap(a, b) {
+    const wa = new Set(a.toLowerCase().split(/\s+/).filter(w => w.length > 3));
+    const wb = new Set(b.toLowerCase().split(/\s+/).filter(w => w.length > 3));
+    if (wa.size === 0 || wb.size === 0) return 0;
+    let shared = 0;
+    wa.forEach(w => { if (wb.has(w)) shared++; });
+    return shared / Math.min(wa.size, wb.size);
+}
+
+/* ============================================================
+   CONTENT IDEA GENERATOR
+   ============================================================ */
+const KNOWN_TOOLS = [
+    ['chatgpt', 'ChatGPT'], ['gpt-4o', 'GPT-4o'], ['gpt-4', 'GPT-4'], ['gpt-5', 'GPT-5'],
+    ['claude', 'Claude'], ['gemini', 'Gemini'], ['midjourney', 'Midjourney'],
+    ['dall-e', 'DALL-E'], ['dalle', 'DALL-E'], ['stable diffusion', 'Stable Diffusion'],
+    ['copilot', 'Copilot'], ['perplexity', 'Perplexity'], ['deepseek', 'DeepSeek'],
+    ['openai', 'OpenAI'], ['anthropic', 'Anthropic'], ['google ai', 'Google AI'],
+    ['meta ai', 'Meta AI'], ['sora', 'Sora'], ['runway', 'Runway'],
+    ['elevenlabs', 'ElevenLabs'], ['synthesia', 'Synthesia'], ['heygen', 'HeyGen'],
+    ['canva ai', 'Canva AI'], ['canva', 'Canva'], ['notion ai', 'Notion AI'],
+    ['jasper', 'Jasper'], ['adobe firefly', 'Adobe Firefly'],
+    ['grammarly', 'Grammarly'], ['descript', 'Descript'], ['otter', 'Otter.ai'],
+    ['mistral', 'Mistral'], ['llama', 'Llama'], ['grok', 'Grok']
+];
+
+const BUSINESS_AREAS = [
+    ['marketing', 'Marketing'], ['content creation', 'Content Creation'],
+    ['email marketing', 'Email Marketing'], ['email', 'Email'],
+    ['social media', 'Social Media'], ['seo', 'SEO'],
+    ['advertising', 'Advertising'], ['ad copy', 'Ad Copy'],
+    ['sales', 'Sales'], ['productivity', 'Productivity'],
+    ['automation', 'Automation'], ['writing', 'Writing'],
+    ['design', 'Design'], ['video', 'Video'], ['image', 'Images'],
+    ['customer service', 'Customer Service'], ['ecommerce', 'E-commerce'],
+    ['branding', 'Branding'], ['analytics', 'Analytics'],
+    ['workflow', 'Workflows'], ['coding', 'Coding'],
+    ['search', 'Search'], ['agent', 'AI Agents']
+];
+
+function extractTopic(headline) {
+    const h = headline.toLowerCase();
+    for (const [key, name] of KNOWN_TOOLS) {
+        if (h.includes(key)) return { name, type: 'tool' };
+    }
+    for (const [key, name] of BUSINESS_AREAS) {
+        if (h.includes(key)) return { name, type: 'area' };
+    }
+    // Fall back to a cleaned version of the headline
+    let clean = headline
+        .replace(/^(How|Why|What|The|A|An|This|New|Top|Best)\s+/i, '')
+        .split(/[:\-\u2013\u2014|,]/)[0]
+        .trim();
+    if (clean.length > 45) clean = clean.substring(0, 45).replace(/\s+\S*$/, '...');
+    return { name: clean || 'This AI Update', type: 'generic' };
+}
+
+function stableHash(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i) | 0;
+    return Math.abs(h);
+}
+
+function pick(arr, seed) { return arr[stableHash(seed) % arr.length]; }
+
+function generateIdeas(headline) {
+    const t = extractTopic(headline);
+    const n = t.name;
+
+    // ---------- YOUTUBE ----------
+    const ytTemplates = [
+        `I Tested ${n} for My Business \u2014 Here's What Every Entrepreneur Needs to Know`,
+        `STOP Doing This Manually \u2014 Use ${n} Instead (Full Tutorial)`,
+        `How to Use ${n} to Create a Week of Content in 1 Hour`,
+        `${n} Changed My Entire Workflow \u2014 Step-by-Step for Beginners`,
+        `The ${n} Tutorial Nobody Is Talking About (Massive Time Saver)`,
+        `I Replaced 3 Hours of Work with ${n} in 10 Minutes`,
+        `${n} for Entrepreneurs: Zero to Pro in 15 Minutes`,
+        `This FREE AI Update Saves Hours Every Week (${n} Walkthrough)`,
+        `Every Business Owner Needs to See This ${n} Trick`,
+        `How ${n} Helped Me 10x My Content Output (Not Clickbait)`
+    ];
+
+    // ---------- SOCIAL ----------
+    const socialTemplates = [
+        `Most entrepreneurs are still doing this the hard way. ${n} just made it possible to do it in minutes \u2014 here's the one thing to try today.`,
+        `${n} just changed the game for small business owners. If you create content, send emails, or run ads, this saves real hours every week.`,
+        `I spent 30 minutes testing ${n} and it did what used to take me 3 hours. The AI productivity gap is widening fast.`,
+        `Entrepreneurs who learn ${n} now will have a massive head start. The ones who wait will wonder what happened.`,
+        `${n} isn't just for tech people. I walked through it step by step and any business owner can start using it today.`,
+        `Hot take: ${n} is the most underrated AI update this month. Here's why it matters if you run a business.`,
+        `The gap between businesses using AI and those ignoring it just got wider. ${n} is a perfect example of why.`,
+        `If you're still spending hours on tasks AI can handle in minutes, ${n} is your wake-up call.`
+    ];
+
+    // ---------- NEWSLETTER (5th grade reading level, formal tone) ----------
+    const newsTemplates = [
+        `There is a new AI update that matters for business owners. ${n} now makes it easier to get more done in less time. We suggest taking a few minutes this week to see how it could help your workflow.`,
+        `${n} is getting attention in the AI world right now. It helps entrepreneurs handle everyday tasks faster without needing technical skills. This is worth exploring if you want to save time in your business.`,
+        `A new AI development just came out that is relevant for anyone running a business. ${n} can help you work faster on content, marketing, or daily tasks. We recommend looking into it to see if it fits your needs.`,
+        `${n} is a recent update that could change how you work. It is designed to help people do common business tasks more quickly. If you want to stay current with practical AI tools, this one is worth your attention.`,
+        `This week brought an important update: ${n}. It is built to help with tasks that many entrepreneurs do every day. The tool is simple to learn and could save you meaningful time each week.`,
+        `${n} just launched and it is already making a difference for business owners. It helps with the kind of repetitive work that eats up your day. We think it is one of the more useful AI updates to come out recently.`
+    ];
+
+    return {
+        youtube: pick(ytTemplates, headline + 'yt'),
+        social: pick(socialTemplates, headline + 'social'),
+        newsletter: pick(newsTemplates, headline + 'news')
+    };
+}
+
+/* ============================================================
+   TIME FORMATTING
+   ============================================================ */
+function timeAgo(dateStr) {
+    if (!dateStr) return '';
+    const diff = (Date.now() - new Date(dateStr).getTime()) / 1000;
+    if (diff < 60) return 'just now';
+    if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+    if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+    if (diff < 604800) return Math.floor(diff / 86400) + 'd ago';
+    return new Date(dateStr).toLocaleDateString();
+}
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+const $ = id => document.getElementById(id);
+
+const SOURCE_META = {
+    hn:      { label: 'HN',        cls: 'badge-hn' },
+    devto:   { label: 'DEV.TO',    cls: 'badge-devto' },
+    tc:      { label: 'TECHCRUNCH', cls: 'badge-tc' },
+    newsapi: { label: 'NEWS',      cls: 'badge-newsapi' }
+};
+
+function render() {
+    renderStats();
+    renderContent();
+    renderRefreshBtn();
+    renderApiBar();
+}
+
+function renderRefreshBtn() {
+    const btn = $('refreshBtn');
+    btn.disabled = state.loading;
+    btn.classList.toggle('loading', state.loading);
+}
+
+function renderApiBar() {
+    const bar = $('apiBar');
+    if (NEWS_API_KEY) {
+        bar.style.display = 'none';
+    }
+    $('apiKeyInput').value = NEWS_API_KEY;
+}
+
+function renderStats() {
+    const bar = $('statsBar');
+    if (!state.lastUpdated) { bar.style.display = 'none'; return; }
+    bar.style.display = 'flex';
+
+    let html = `<span class="stat"><strong>${state.items.length}</strong>&nbsp;articles</span>`;
+    for (const [name, info] of Object.entries(state.sources)) {
+        const dotCls = info.ok === true ? 'dot-ok' : info.ok === false ? 'dot-err' : 'dot-skip';
+        const label = info.ok === null ? `${name} (no key)` :
+                      info.ok ? `${name} (${info.count})` :
+                      `${name} (failed)`;
+        html += `<span class="stat"><span class="dot ${dotCls}"></span>${label}</span>`;
+    }
+    html += `<span class="stat" style="margin-left:auto;">Updated ${timeAgo(state.lastUpdated)}</span>`;
+    bar.innerHTML = html;
+}
+
+function renderContent() {
+    const el = $('content');
+
+    if (state.loading) {
+        el.innerHTML = '<div class="state-msg"><h2>Fetching AI news...</h2><p>Pulling from multiple sources</p></div>';
+        return;
+    }
+
+    if (state.items.length === 0) {
+        el.innerHTML = '<div class="state-msg"><h2>No articles found</h2><p>Try refreshing or adding a NewsAPI key for more sources.</p></div>';
+        return;
+    }
+
+    el.innerHTML = state.items.map(renderCard).join('');
+}
+
+function renderCard(item) {
+    const meta = SOURCE_META[item.source] || { label: item.source, cls: '' };
+    const tab = state.tab;
+    const showYt = tab === 'all' || tab === 'youtube';
+    const showSocial = tab === 'all' || tab === 'social';
+    const showNews = tab === 'all' || tab === 'newsletter';
+
+    return `
+    <div class="card">
+        <div class="card-head">
+            <span class="badge ${meta.cls}">${meta.label}</span>
+            <span class="card-title"><a href="${escHtml(item.url)}" target="_blank" rel="noopener">${escHtml(item.title)}</a></span>
+            <span class="card-time">${timeAgo(item.date)}</span>
+        </div>
+        <div class="ideas">
+            ${showYt ? ideaRow('yt', 'YouTube', item.ideas.youtube) : ''}
+            ${showSocial ? ideaRow('social', 'Social Post', item.ideas.social) : ''}
+            ${showNews ? ideaRow('newsletter', 'Newsletter', item.ideas.newsletter) : ''}
+        </div>
+    </div>`;
+}
+
+function ideaRow(cls, label, text) {
+    const escaped = escHtml(text);
+    return `
+    <div class="idea">
+        <div class="idea-body">
+            <div class="idea-label ${cls}">${label}</div>
+            <div class="idea-text">${escaped}</div>
+        </div>
+        <button class="copy-btn" onclick="copyText(this, \`${escJs(text)}\`)">Copy</button>
+    </div>`;
+}
+
+function escHtml(s) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+}
+
+function escJs(s) {
+    return s.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$/g, '\\$');
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function setTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.tab === tab);
+    });
+    renderContent();
+}
+
+function refresh() {
+    if (state.loading) return;
+    fetchAllNews();
+}
+
+function saveApiKey() {
+    const key = $('apiKeyInput').value.trim();
+    NEWS_API_KEY = key;
+    if (key) {
+        localStorage.setItem('newsapi_key', key);
+    } else {
+        localStorage.removeItem('newsapi_key');
+    }
+    fetchAllNews();
+}
+
+function copyText(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+    });
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+fetchAllNews();
+</script>
+</body>
+</html>
