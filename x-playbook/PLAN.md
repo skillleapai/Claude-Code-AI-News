@@ -1,6 +1,8 @@
 # Saj's X plan: 4 weeks, December 3 to December 30, 2026
 
-**The rule:** for 4 weeks, what goes out and when stays exactly as written here. Any single post can be rewritten whenever Saj doesn't like it. The plan itself only changes at the review on Thursday, December 31, and only because of the numbers.
+**The rule:** for 4 weeks, what goes out and when stays exactly as written here. Any single post can be rewritten whenever Saj doesn't like it. The plan itself only changes at the monthly review (the 1st of each month, the first one on Friday, January 1), and only because of the numbers.
+
+Command Center follows this plan (x-plan.json in Dropbox, Skill Leap Social Posting/calendar).
 
 ## Where we start (Saj's own X numbers, November 3 to December 2)
 
@@ -27,70 +29,74 @@ From the X numbers Command Center already pulls through the X API (analytics/liv
 ## How every post is written
 
 1. Written so a reader would send it to one person or answer it.
-2. Explained to a stranger: what the thing is, one real use, who gets it or the catch. As long as that takes, hook in the first two lines (the part that shows before "Show more").
-3. In Saj's spoken voice, from his own videos, scripts, Shorts and free guides. Never says he tested something his videos don't show.
-4. No hashtags, emoji, dashes, "boost" or engagement bait. No links in posts.
+2. Explained to a stranger: what the thing is, one real use, who gets it or the catch. Usually 200 to 600 characters (Saj is on X Premium). The hook goes in the first line, because only about 280 characters show before "Show more".
+3. In Saj's spoken voice, from his own videos, scripts, Shorts, free guides and clip notes. Never says he tested something his videos don't show.
+4. No hashtags, emoji, dashes, "boost" or engagement bait ("Would you let...?", "Heads up", "comment X and I'll send it"). No links in posts. A link goes in Saj's own reply under the post.
 
 ## The daily routine (weekdays, Central time)
 
 | Time | Post | Who does what |
 |---|---|---|
-| 11:00 AM | **Trend post:** the biggest AI product update of the last day or two that changes what people can do, tied to Saj's own content when there is some | Claude finds the story, checks it on the vendor's own page and writes the post. Saj pastes it. |
-| 3:00 PM | **Video or Short:** a new YouTube video the day it goes live (uploaded to X itself), otherwise the Short in the calendar below, with its caption | Claude writes the caption from the script. Saj uploads the file with it. |
+| 11:00 AM every weekday | **Trend post:** the biggest AI product update of the last 48 hours that changes what people can do, tied to Saj's own content when there is some | Command Center finds the story, checks it on the vendor's own page and writes the post. Saj pastes it. |
+| 3:00 PM Monday, Wednesday, Friday | **"Made it" clip:** about 30 seconds of one thing Saj made (a website, motion graphic, 3D scene, agent, app or Blender file), with a caption. His reply under it links to the free resource. | Another Claude makes the clip and its notes (made-it-clips-brief.md). Command Center writes the caption from the notes. Saj uploads the clip with it. |
+| 3:00 PM Thursday | **Short:** the next Short in the queue below, with its caption | Command Center writes the caption from the Short's own words. Saj uploads the file with it. |
+| 3:00 PM Tuesday | **X Article** (a 4 week test, in place of a Short) | Command Center writes it from his newest video. |
 | First hour after each post | Answer replies on his own post | Saj, about 5 minutes |
 
-Weekends are off. 10 posts a week.
+- **A new YouTube video takes the 3:00 PM slot the day it goes live** (the whole video, uploaded to X). It holds for 2 days if it hasn't gone out yet. The clip or Short moves to the next open day.
+- **No clip ready on a clip day:** the next Short goes instead. A clip counts as ready once its notes file is in the folder.
+- Weekends are off, and so are Thursday December 24 and Friday December 25. 10 posts a week.
 
-## The calendar
+## Week 1
 
-Every Short below is in Dropbox, Skill Leap YouTube Shorts, and none has been on X yet. **When a new video goes live, it takes that day's 3:00 PM slot, and the Short moves to the next open day.** The Projects video is next.
-
-### Week 1: December 3 to 9
-
-| Day | 11:00 AM trend post | 3:00 PM video or Short |
+| Day | 11:00 AM trend post | 3:00 PM |
 |---|---|---|
-| Thu Dec 3 | ChatGPT dots comes to Plus (written, in posts/2026-12-03.md) | 15k commercial, S4: Claude ran ElevenLabs for me (caption written) |
-| Fri Dec 4 | Written that morning | App Factory, S5: Claude built me a performance monitor |
-| Mon Dec 7 | Written that morning | App Factory, S4: Claude cleaned up my messy folder |
-| Tue Dec 8 | Written that morning | 15k commercial, S3: It looks like AI video but it's real 3D |
-| Wed Dec 9 | Written that morning (ChatGPT's old voice modes retire December 11, if nothing bigger) | App Factory, S3: Claude built me a posting app with notifications |
+| Thu Dec 3 | ChatGPT dots comes to Plus (in Command Center) | Short: 15k commercial, S4, Claude ran ElevenLabs for me (in Command Center) |
+| Fri Dec 4 | Written that morning | First clip, or the next Short (App Factory, S5, the performance monitor) |
+| Mon Dec 7 | Written that morning | Clip, or the next Short |
+| Tue Dec 8 | Written that morning | X Article |
+| Wed Dec 9 | Written that morning | Clip, or the next Short |
 
-### Week 2: December 10 to 16
+After week 1, Command Center shows each day's clip or Short on the calendar.
 
-| Day | 3:00 PM video or Short |
-|---|---|
-| Thu Dec 10 | 15k commercial, S7: Claude made 8 robots launch a brand |
-| Fri Dec 11 | Sheets and Whiteboards, S3: Claude caught a vendor paid twice |
-| Mon Dec 14 | App Factory, S6: Claude can now build real desktop apps |
-| Tue Dec 15 | 15k commercial, S5: The Next Leap, made with Claude |
-| Wed Dec 16 | App Factory, S2: Claude built me an image editor with layers |
+## The Shorts queue (in this order)
 
-### Week 3: December 17 to 23
+Every Short below is in Dropbox, Skill Leap YouTube Shorts (some in Posted Shorts), and none has been on X yet. From December 17, Shorts from videos that went live during the plan go first.
 
-The Projects video's Shorts go first, as soon as they're edited. Until then:
+1. 15k commercial, S4: Claude ran ElevenLabs for me
+2. App Factory, S5: Claude built me a performance monitor
+3. App Factory, S4: Claude cleaned up my messy folder
+4. 15k commercial, S3: It looks like AI video but it's real 3D
+5. App Factory, S3: Claude built me a posting app with notifications
+6. 15k commercial, S7: Claude made 8 robots launch a brand
+7. App Factory, S6: Claude can now build real desktop apps
+8. 15k commercial, S5: The Next Leap, made with Claude
+9. App Factory, S2: Claude built me an image editor with layers
+10. Sheets and Whiteboards, S1: Talk a plan into a board
+11. Fable 5.2, S2: A screenshot becomes a live dashboard
+12. Sheets and Whiteboards, S2: The board becomes a spreadsheet
+13. Fable 5.2, S4: My business plan became a place I can walk through
+14. Fable 5.2, S1: Claude redid my whole website
+15. Sheets and Whiteboards, S4: Your numbers as a narrated video
+16. Fable 5.2, S3: Quantum physics you can play with
 
-| Day | 3:00 PM video or Short |
-|---|---|
-| Thu Dec 17 | Sheets and Whiteboards, S1: Talk a plan into a board |
-| Fri Dec 18 | Fable 5.2, S2: A screenshot becomes a live dashboard |
-| Mon Dec 21 | Sheets and Whiteboards, S2: The board becomes a spreadsheet |
-| Tue Dec 22 | Fable 5.2, S4: My business plan became a place I can walk through |
-| Wed Dec 23 | Fable 5.2, S1: Claude redid my whole website |
+Left out on purpose: Sheets and Whiteboards S3 (vendor paid twice; Saj: "that's a bad short. skip it"), 15k commercial S1 and S6 and Fable 5.2 S5, because X already had posts on the $15 commercial (November 25 and 26) and the chess game (November 20).
 
-### Week 4: December 24 to 30
+## The "made it" clips
 
-Off on Thursday December 24 and Friday December 25. Monday December 28 to Wednesday December 30: trend posts as usual, and Shorts from whatever videos went live in December. If none are left, use Sheets and Whiteboards S4 (your numbers as a narrated video) and Fable 5.2 S3 (quantum physics you can play with).
-
-Left out on purpose: 15k commercial S1 and S6 and Fable 5.2 S5, because X already had posts on the $15 commercial (November 25 and 26) and the chess game (November 20).
+- Folder: Dropbox, Skill Leap Social Posting/X clips. They go out in name order ("01 - ...", "02 - ...").
+- Each clip has a notes file with the same name (.md): what it is, what Saj made it with, and a `Link:` line with the free resource's page on futurepedia.io/resources. The caption is written only from those notes.
+- The reply under the post links to the resource's landing page (the signup page), so people who want it sign up.
+- The full brief for the Claude making them: made-it-clips-brief.md.
 
 ## Measuring it
 
-Every Friday, Claude pulls the week's numbers from Command Center's X data (no extra cost) and sends Saj a short report:
+No weekly report. Command Center's weekly review page already shows the X numbers every week. The monthly review (a scheduled task on the 1st) pulls the month's numbers from Command Center's X data:
 
-- views per post (median), split by trend posts, videos and Shorts
+- views per post (median), split by post type: trend posts, clips, Shorts, videos, Articles
 - replies, reposts and quotes, bookmarks, profile clicks
-- followers at the end of the week
-- the best and worst post of the week, and one line on why
+- followers at the end of the month
+- the best and worst post of the month, and one line on why
 
 ## Where we want to be by December 30
 
@@ -105,12 +111,13 @@ These are estimates, to tell whether it's working.
 
 The week of December 24 will be slower for everyone, so the review looks at weeks 1 to 3 on their own as well.
 
-## The review: Thursday, December 31
+## The review: the 1st of each month (first one Friday, January 1)
 
-1. Compare the three post types (trend posts, videos, Shorts) on views per post, replies and follows.
-2. Any type with a median of at least 150 views stays as it is in January.
-3. Any type under 95 views (today's median) after at least 8 posts gives half its slots to the best type.
-4. If no type clears 150 and followers grew by fewer than 50, the topics are the problem, not the schedule. January then changes what we post about, not how often.
+1. Compare the post types (trend posts, clips, Shorts, videos, Articles) on views per post, replies and follows.
+2. Any type with a median of at least 150 views stays as it is next month.
+3. Any type under 95 views (the November median) after at least 8 posts gives half its slots to the best type. A type with fewer than 8 posts (Shorts, videos and Articles will have fewer) is compared to the 95 baseline and kept as it is for another month.
+4. If no type clears 150 and followers grew by fewer than 50, the topics are the problem, not the schedule. Next month then changes what we post about, not how often.
+5. Claude writes the review and proposes next month's plan. Nothing changes until Saj approves it.
 
 ## What nobody can know in advance
 
