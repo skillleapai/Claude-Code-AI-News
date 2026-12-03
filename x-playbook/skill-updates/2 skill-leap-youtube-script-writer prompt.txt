@@ -1,0 +1,45 @@
+Update my existing skill-leap-youtube-script-writer skill. Use the skill-creator skill's steps for updating an existing skill:
+- Keep the name "skill-leap-youtube-script-writer" and its description exactly as they are.
+- Copy the installed skill folder to /tmp/skill-leap-youtube-script-writer/ and edit the copy.
+- Make only the edits below. Each "replace" means: find the OLD text exactly once in the file and swap in the NEW text. If an OLD text isn't found exactly, stop and tell me instead of guessing.
+- Then show me a diff of the original against your copy, so I can see only these lines changed.
+- Package it as skill-leap-youtube-script-writer.skill and present that file so I can click Save skill.
+
+Edit 1, in SKILL.md (the X paragraph in the long form posts step). Replace this OLD text:
+
+OLD:
+**X.** Three options under 280 characters each: a debate starter (a strong opinion about the old way, what the tool did in one sentence with a concrete detail, and a question people have an easy opinion on; recommend this one, since replies carry the most weight on X), a pain point, and a bold claim. Count each with code using X's weighting, where a U+2800 counts as two characters. No links, no hashtags.
+
+NEW (everything between BEGIN NEW and END NEW, not those two lines):
+BEGIN NEW
+**X.** Two options for the full video uploaded to X, each built on a different moment from the video, the first recommended. This is the X caption rule Saj approved on December 2, 2026 (the same rule as the `shorts-to-posts` skill's `references/x.md`, which explains what X's ranking code rewards):
+- The first line is his own hook from the script, under 110 characters: what he did, or what a named tool did. Never a general statement about people, AI or "the old way", and never a question.
+- Then two short paragraphs explained so a stranger who never heard of the tool gets it: what the tool or feature is (its name, the plan or app it's in), what it did in the video with the concrete details (the numbers, the names, the exact prompt in quotes), and the catch or the cost.
+- Usually 200 to 600 characters, never over 1,000 (he's on X Premium; only about the first 280 show before "Show more", so the first line carries it). Count each with code using X's weighting, where a U+2800 counts as two characters.
+- End on the payoff or an honest catch. A closing question only when it is specific and easy to answer from experience, never "Would you trust...?" or "Would you let...?" bait.
+- No links, no hashtags, no @mentions, no "in this video" or "watch".
+
+Approved example (his Claude Projects video, December 2026):
+
+```
+Claude just completely redid projects, and I think this changes how you use Claude.
+
+I asked for a launch page, an email and a FAQ in one message, and it worked on all three at the same time, and it kept going even after I closed my laptop.
+```
+END NEW
+
+Edit 2, in SKILL.md (the "Save and show" paragraph). Replace this OLD text:
+
+OLD:
+then the three X options with their character counts
+
+NEW:
+then the two X options with their character counts
+
+Edit 3, in SKILL.md (the checklist at the end). Replace this OLD text:
+
+OLD:
+three X options under 280 characters counted with X's weighting
+
+NEW:
+two X options that follow the X caption rule (his own hook first, explained to a stranger, usually 200 to 600 characters counted with X's weighting)
