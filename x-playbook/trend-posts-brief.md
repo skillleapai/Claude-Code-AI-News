@@ -20,7 +20,8 @@ These rules come from X's published code (github.com/xai-org/x-algorithm, home-m
 - Negative actions cost far more than likes earn: report is minus 234, mute minus 58.8, "not interested" minus 55.7. Never overpromise or hype.
 - Posts drop out of For You after 48 hours, so only write about news from the last 48 hours, and say which day each post should go out.
 - One post per story. Space posts at least 3 hours apart, because each extra post of his in the same feed counts for less.
-- Under 280 characters counted the way X counts them (twitter-text v3: most Latin characters 1; emoji, CJK and U+2800 count 2; URLs 23). Put one U+2800 on every blank line so the spacing survives the paste, then count with code.
+- Explain it to a stranger. Most people who see the post in For You don't follow Saj and haven't heard of the update, and nobody shares or answers a post they don't understand. So every post says what the thing is, one real thing you'd use it for (taken from his videos or their free guides when there is one), and who gets it or the catch. Take as long as that needs: Saj pays for X's $30 plan, so long posts are fine, and X's code doesn't penalize length (opening "Show more" and reading time both count a little). Only about the first 280 characters show before "Show more", so the hook goes in the first two lines.
+- Count the way X counts (twitter-text v3: most Latin characters 1; emoji, CJK and U+2800 count 2; URLs 23). Put one U+2800 on every blank line so the spacing survives the paste.
 
 ## 4. Save and send
 - Save the posts to x-playbook/posts/YYYY-MM-DD.md in this repository. Put each post in its own code block, followed by its character count, when to post it, the facts it relies on and the source links. Commit and push.
